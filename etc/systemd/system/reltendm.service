@@ -1,0 +1,14 @@
+[Unit]
+Description=ReltenDM
+After=systemd-user-sessions.service getty@tty1.service
+Conflicts=getty@tty1.service
+
+[Service]
+EnvironmentFile=-/etc/default/locale
+Environment=WLR_NO_HARDWARE_CURSORS=1
+ExecStart=/usr/local/bin/reltendm
+Restart=always
+RestartSec=2
+
+[Install]
+Alias=display-manager.service
